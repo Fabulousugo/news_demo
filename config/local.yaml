@@ -1,0 +1,29 @@
+# Local development configuration
+api:
+  timeouts:
+    newsapi: 30
+    guardian: 30
+    nytimes: 30
+    rss: 60
+
+database:
+  echo: true  # Show SQL queries in development
+
+security:
+  rate_limit_per_minute: 1000  # Relaxed for development
+  cors_origins: ["*"]
+
+performance:
+  workers: 1  # Single worker for development
+  timeout: 300  # Longer timeout for debugging
+  monitoring_enabled: true
+
+logging:
+  level: "DEBUG"
+  console_output: true
+
+# Disable heavy features for development
+features:
+  transformers: false
+  cloud_backup: false
+  email_notifications: false

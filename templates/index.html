@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="hero-section text-center mb-5">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-balance-scale text-primary"></i>
+                Discover Alternative Perspectives
+            </h1>
+            <p class="lead text-muted">
+                Our AI analyzes articles from <strong>multiple news APIs</strong> to find diverse political perspectives
+                and help you see the complete picture.
+            </p>
+            <div class="api-badges mt-3">
+                <span class="badge bg-primary me-2"><i class="fas fa-newspaper"></i> NewsAPI</span>
+                <span class="badge bg-success me-2"><i class="fas fa-globe"></i> Guardian API</span>
+                <span class="badge bg-info me-2"><i class="fas fa-building"></i> NYTimes API</span>
+                <span class="badge bg-warning text-dark"><i class="fas fa-rss"></i> RSS Feeds</span>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <form action="/analyze" method="POST" id="analyzeForm">
+                    <div class="mb-4">
+                        <label for="query" class="form-label h5">
+                            <i class="fas fa-search"></i> Enter News Topic
+                        </label>
+                        <input type="text"
+                               class="form-control form-control-lg"
+                               id="query"
+                               name="query"
+                               placeholder="e.g., artificial intelligence, climate policy, healthcare reform..."
+                               required>
+                        <div class="form-text">
+                            <strong>Try these topics:</strong> "renewable energy", "AI regulation", "election security", "immigration policy"
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg" id="analyzeBtn">
+                            <i class="fas fa-analytics"></i> Analyze Multiple Sources
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-3 text-center mb-3">
+                <div class="feature-card">
+                    <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                    <h6>AI-Powered Analysis</h6>
+                    <p class="text-muted small">BERT models analyze political bias and content similarity</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-3">
+                <div class="feature-card">
+                    <i class="fas fa-database fa-3x text-success mb-3"></i>
+                    <h6>Multiple APIs</h6>
+                    <p class="text-muted small">NewsAPI, Guardian, NYTimes, and RSS feeds</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-3">
+                <div class="feature-card">
+                    <i class="fas fa-balance-scale fa-3x text-warning mb-3"></i>
+                    <h6>Bias Detection</h6>
+                    <p class="text-muted small">Identifies left / center / right perspectives with confidence scores</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center mb-3">
+                <div class="feature-card">
+                    <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                    <h6>Real-Time Results</h6>
+                    <p class="text-muted small">Live analysis with similarity matching and source diversity</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0"><i class="fas fa-server"></i> Data Sources Status</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>News APIs:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success"></i> NewsAPI (80+ sources)</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Guardian API (unlimited)</li>
+                            <li><i class="fas fa-info-circle text-info"></i> NYTimes API (optional)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>RSS Backup Sources:</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-rss text-warning"></i> BBC, Reuters, CNN</li>
+                            <li><i class="fas fa-rss text-warning"></i> Fox News, NPR, AP</li>
+                            <li><i class="fas fa-rss text-warning"></i> Wall Street Journal</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center py-4">
+                        <div class="spinner-border text-primary mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h5>Analyzing News from Multiple Sources...</h5>
+                        <div class="progress mt-3 mb-3">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                 role="progressbar"
+                                 style="width: 100%"></div>
+                        </div>
+                        <p class="text-muted mb-0">
+                            🔍 Collecting from NewsAPI, Guardian, NYTimes...<br>
+                            🤖 Running BERT bias analysis...<br>
+                            🔗 Finding alternative perspectives...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

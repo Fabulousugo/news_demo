@@ -1,0 +1,315 @@
+
+
+<style>
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.feature-card {
+    padding: 2rem 1rem;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+.bias-meter, .sentiment-meter {
+    margin-bottom: 0.5rem;
+}
+
+.bias-meter .badge, .sentiment-meter .badge {
+    margin-right: 0.5rem;
+}
+
+.alternative-article {
+    transition: background-color 0.3s ease;
+}
+
+.alternative-article:hover {
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.results-header {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 1rem;
+}
+
+.small-article {
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.small-article:hover {
+    background-color: #f8f9fa;
+}
+
+.summary-stats .stat-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-stats .stat-item:last-child {
+    border-bottom: none;
+}
+
+/* Loading animation */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Political lean colors */
+.bg-left { background-color: #3498db !important; }
+.bg-right { background-color: #e74c3c !important; }
+.bg-center { background-color: #95a5a6 !important; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1rem;
+    }
+
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+/* Custom scrollbar for article list */
+.article-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.article-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.article-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.article-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.api - badges.badge
+{
+    font - size: 0.9rem;
+padding: 0.5
+rem
+0.75
+rem;
+margin: 0.25
+rem;
+}
+
+.source - summary.badge
+{
+    margin - left: 0.5rem;
+}
+
+.bias - analysis
+{
+    border - left: 4px solid  # 007bff;
+}
+
+.alternative - article
+{
+    transition: all 0.3s ease;
+border - left: 4
+px
+solid
+transparent;
+}
+
+.alternative - article: hover
+{
+    background - color:  # f8f9fa;
+        border - left - color:  # 28a745;
+transform: translateX(5
+px);
+}
+
+.stat - item
+{
+    display: flex;
+justify - content: space - between;
+align - items: center;
+padding: 0.5
+rem
+0;
+border - bottom: 1
+px
+solid  # eee;
+}
+
+.stat - item: last - child
+{
+    border - bottom: none;
+}
+
+.source - list.border - bottom: last - child
+{
+    border - bottom: none !important;
+}
+
+.progress - bar - animated
+{
+    animation: progress - bar - stripes 1s linear infinite;
+}
+
+/ *API
+status
+indicators * /
+.api - status - indicator
+{
+    display: inline - block;
+width: 8
+px;
+height: 8
+px;
+border - radius: 50 %;
+margin - right: 0.5
+rem;
+}
+
+.api - status - active
+{
+    background - color:  # 28a745;
+}
+
+.api - status - optional
+{
+    background - color:  # ffc107;
+}
+
+/ *Enhanced
+tooltips
+for API information * /
+    .api - tooltip
+    {
+        position: relative;
+    cursor: help;
+    }
+
+    .api - tooltip: hover::after
+    {
+        content: attr(data - tooltip);
+    position: absolute;
+    bottom: 125 %;
+    left: 50 %;
+    transform: translateX(-50 %);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.5
+    rem;
+    border - radius: 4
+    px;
+    font - size: 0.8
+    rem;
+    white - space: nowrap;
+    z - index: 1000;
+    }
+
+    / *Mobile
+    responsive
+    enhancements * /
+
+
+    @media(max - width
+
+    : 768
+    px) {
+        .api - badges
+    {
+        display: flex;
+    flex - wrap: wrap;
+    justify - content: center;
+    }
+
+    .source - summary
+    {
+        display: flex;
+    flex - wrap: wrap;
+    gap: 0.25
+    rem;
+    }
+
+    .bias - analysis.row
+    {
+        text - align: center;
+    }
+
+    .bias - analysis.col - md - 4
+    {
+        margin - bottom: 1rem;
+    }
+    }
+
+    / *Loading
+    animation
+    enhancements * /
+    .progress
+    {
+        height: 6px;
+    }
+
+    .loading - steps
+    {
+        text - align: left;
+    max - width: 300
+    px;
+    margin: 0
+    auto;
+    }
+
+    .loading - steps
+    li
+    {
+        margin - bottom: 0.5rem;
+    opacity: 0.7;
+    }
+
+    .loading - steps
+    li.active
+    {
+        opacity: 1;
+    font - weight: bold;
+    color:  # 007bff;
+    }
+</style>

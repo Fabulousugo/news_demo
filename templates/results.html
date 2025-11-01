@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Results - {{ query }} - Alternative News Sources{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="results-header mb-4">
+            <h2>
+                <i class="fas fa-search"></i> Results for: <span class="text-primary">"{{ query }}"</span>
+            </h2>
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> New Search
+                </a>
+                <div class="source-summary">
+                    <span class="badge bg-primary">{{ source_info.total_articles }} Articles</span>
+                    <span class="badge bg-success">{{ source_info.api_sources | length }} APIs</span>
+                    <span class="badge bg-info">{{ source_info.news_sources | length }} Sources</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mb-4">
+            <h6><i class="fas fa-database"></i> Data Sources Used:</h6>
+            <div class="d-flex flex-wrap gap-2">
+                {% for api_source in source_info.api_sources %}
+                <span class="badge bg-{{ 'primary' if api_source == 'NewsAPI' else 'success' if api_source == 'Guardian' else 'info' if api_source == 'NYTimes' else 'warning' }}">
+                    {{ api_source }}
+                </span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star"></i> Main Article
+                    </h5>
+                    <div>
+                        <span class="badge bg-light text-dark">{{ target_article.political_lean | title }} Lean</span>
+                        <span class="badge bg-light text-dark">{{ target_article.api_source }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <h4 class="card-title">{{ target_article.title }}</h4>
+                <p class="text-muted">
+                    <i class="fas fa-building"></i> {{ target_article.source }} |
+                    <i class="fas fa-calendar"></i> {{ target_article.published_at[:10] }} |
+                    <i class="fas fa-server"></i> via {{ target_article.api_source }}
+                </p>
+                <p class="card-text">{{ target_article.description }}</p>
+
+                <div class="bias-analysis mb-3 p-3 bg-light rounded">
+                    <h6><i class="fas fa-chart-bar"></i> AI Bias Analysis:</h6>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="bias-meter">
+                                <span class="badge bg-{{ 'danger' if target_article.political_lean == 'right' else 'primary' if target_article.political_lean == 'left' else 'secondary' }}">
+                                    Political Lean: {{ target_article.political_lean | title }}
+                                </span>
+                                <br><small class="text-muted">ML Confidence: {{"%.1f" | format(target_article.confidence * 100)}} %</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="sentiment-meter">
+                                {% set sentiment_class = "success" if target_article.sentiment > 0 else "danger" if target_article.sentiment < 0 else "warning" %}
+                                <span class="badge bg-{{ sentiment_class }}">
+                                    Sentiment: {{"%.2f" | format(target_article.sentiment)}}
+                                </span>
+                                <br><small class="text-muted">
+                                    {{"Positive" if target_article.sentiment > 0 else "Negative" if target_article.sentiment < 0 else "Neutral"}} Tone
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bias-scores">
+                                <small class="text-muted">Keyword Analysis:</small><br>
+                                {% for lean, score in target_article.bias_scores.items() %}
+                                <span class="badge bg-light text-dark"> {{ lean }}: {{ score }} </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ target_article.url }}" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-external-link-alt"></i> Read Full Article
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-balance-scale"></i> Alternative Perspectives ({{ alternatives | length }} found)
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if alternatives %}
+                {% for alt in alternatives %}
+                <div class="alternative-article mb-4 p-3 border rounded">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0 flex-grow-1">{{ alt.article.title }}</h6>
+                        <div class="ms-2">
+                            <span class="badge bg-{{ 'danger' if alt.article.political_lean == 'right' else 'primary' if alt.article.political_lean == 'left' else 'secondary' }}">
+                                {{ alt.article.political_lean | title }}
+                            </span>
+                            <span class="badge bg-light text-dark">{{ alt.article.api_source }}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-muted small">
+                        <i class="fas fa-building"></i> {{ alt.article.source }} |
+                        <i class="fas fa-chart-line"></i> {{"%.1f" | format(alt.similarity * 100)}} % topic similarity |
+                        <i class="fas fa-arrows-left-right"></i> Perspective difference: {{ alt.perspective_difference }}
+                    </p>
+
+                    <p class="mb-2">{{ alt.article.description[:250] }}...</p>
+
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="bias-indicators">
+                                <span class="badge bg-light text-dark">
+                                    AI Bias: {{ alt.bias_analysis.political_lean | title }}
+                                    ({{"%.1f" | format(alt.bias_analysis.confidence * 100)}} %)
+                                </span>
+                                <span class="badge bg-light text-dark">
+                                    Sentiment: {{"%.2f" | format(alt.bias_analysis.sentiment)}}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <a href="{{ alt.article.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-external-link-alt"></i> Read Article
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h5>No Alternative Perspectives Found</h5>
+                    <p class="text-muted">All articles found have the same political perspective. Try a more controversial topic.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-chart-pie"></i> Analysis Summary
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="summary-stats">
+                    <div class="stat-item mb-2">
+                        <strong>Total Articles:</strong> {{ source_info.total_articles }}
+                    </div>
+                    <div class="stat-item mb-2">
+                        <strong>Alternative Views:</strong> {{ alternatives | length }}
+                    </div>
+                    <div class="stat-item mb-2">
+                        <strong>News Sources:</strong> {{ source_info.news_sources | length }}
+                    </div>
+                    <div class="stat-item mb-3">
+                        <strong>API Sources:</strong> {{ source_info.api_sources | length }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <h6>Political Distribution:</h6>
+                    {% for lean, count in source_info.political_distribution.items() %}
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge bg-{{ 'danger' if lean == 'right' else 'primary' if lean == 'left' else 'secondary' }}">
+                            {{ lean | title }}
+                        </span>
+                        <span>{{ count }} articles</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    <h6>APIs Used:</h6>
+                    {% for api in source_info.api_sources %}
+                    <span class="badge bg-light text-dark me-1 mb-1">{{ api }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-newspaper"></i> News Sources Found
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="source-list" style="max-height: 200px; overflow-y: auto;">
+                    {% for source in source_info.news_sources %}
+                    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+                        <small>{{ source }}</small>
+                        <span class="badge bg-secondary">
+                            {{ all_articles | selectattr('source', 'equalto', source) | list | length }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-list"></i> All Articles Found
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="article-list" style="max-height: 400px; overflow-y: auto;">
+                    {% for article in all_articles %}
+                    <div class="small-article mb-3 p-2 border-bottom">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <h6 class="small mb-1">{{ article.title[:80] }}...</h6>
+                                <p class="text-muted small mb-1">
+                                    {{ article.source }}
+                                    <span class="badge bg-light text-dark">{{ article.api_source }}</span>
+                                </p>
+                            </div>
+                            <span class="badge bg-{{ 'danger' if article.political_lean == 'right' else 'primary' if article.political_lean == 'left' else 'secondary' }} ms-2">
+                                {{ article.political_lean[0] | upper }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
